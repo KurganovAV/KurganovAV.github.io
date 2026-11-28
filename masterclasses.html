@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мастер-классы | Клюква-арт</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+        }
+        .modal-content {
+            display: block;
+            margin: auto;
+            max-width: 90%;
+            max-height: 90%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        .close:hover {
+            color: #ccc;
+        }
+        #caption {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            text-align: center;
+            font-size: 18px;
+        }
+        
+        /* Стили для карусели */
+        .carousel {
+            position: relative;
+            width: 100%;
+            margin-bottom: 15px;
+            min-height: 250px;
+        }
+        
+        .carousel-image {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .carousel-image.active {
+            display: block;
+        }
+        
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 3px;
+            transition: background 0.3s ease;
+            z-index: 10;
+        }
+        
+        .carousel-btn:hover {
+            background: rgba(0,0,0,0.8);
+        }
+        
+        .carousel-prev {
+            left: 10px;
+        }
+        
+        .carousel-next {
+            right: 10px;
+        }
+        
+        .carousel-counter {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div id="caption"></div>
+    </div>
+
+    <header>
+        <div class="container">
+            <h1>Курганова Александра</h1>
+            <p>Скульптор</p>
+            <nav>
+                <a href="index.html#about">Обо мне</a>
+                <a href="index.html#products">Товары</a>
+                <a href="masterclasses.html">Мастер-классы</a>
+                <a href="index.html#contacts">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="masterclasses">
+        <div class="container">
+            <h2>Мастер-классы</h2>
+            
+            <div class="masterclass-intro">
+                <p>✨ Приглашаю на творческие мастер-классы! (Тёплый Стан / Ясенево)</p>
+                <p>Для детей, взрослых, семейных пар, друзей и влюбленных! Отличный повод отвлечься от суеты, создать уникальный подарок своими руками и просто уютно провести время.</p>
+                <p>📍 <strong>Где:</strong> ул. Вильнюсская, д. 17 (досуговый центр «Кроха»).<br>
+                <em>Все материалы включены в стоимость, если не указано иное.</em></p>
+                <p><strong>Выберите свой формат:</strong></p>
+            </div>
+
+            <div class="product-grid" id="masterclasses-container">
+                <!-- Мастер-классы загрузятся автоматически -->
+            </div>
+
+            <div class="masterclass-outro">
+                <p>👥 Группы небольшие, атмосфера дружелюбная. Есть где попить чай!</p>
+                <p>📩 <strong>Места ограничены!</strong> Записаться, уточнить свободные даты или задать вопросы можно в личных сообщениях или по телефону: <a href="tel:+79257128070">+7(925)712-80-70</a>.</p>
+                <p>Надеемся, до встречи! 🎨</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacts">
+        <div class="container">
+            <h2>Контакты</h2>
+            <p>Свяжитесь со мной, чтобы обсудить заказ или задать вопросы:</p>
+            <ul>
+                <li>Телефон: +7 (925) 712-80-70</li>
+                <li>Email: forka@inbox.ru</li>
+                <li>Социальные сети: 
+                    <a href="https://t.me/klukva_art">Telegram</a> | 
+                    <a href="https://vk.com/pravoslavny_vaib">VK</a>
+                </li>
+            </ul>
+            <p>&copy; 2025 Курганова Александра. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        const masterclassesData = [
+            {
+                id: 1,
+                name: '1️⃣ «Сказочный дрифтвуд»',
+                description: 'Создаем домики из дерева и шпона, учимся резьбе по дереву, лепим из самозатвердевающей глины и расписываем готовую композицию.<br>⏳ Длительность: 3 часа.',
+                price: 'Группа (от 3 чел.) — 2000 руб./чел.<br>Индивидуально или семейно — 6000 руб. (за всех)',
+                folder: 'Сказочный_дрифтвуд',
+                maxPhotos: 3
+            },
+            {
+                id: 2,
+                name: '2️⃣ «Окошко в сказку» (Домик на спиле)',
+                description: 'Создаем домик на деревянном спиле с рамкой из настоящих веток. Теплая, экологичная вещь для интерьера или елки.<br>⏳ Длительность: 2 часа.',
+                price: 'Группа (от 3 чел.) — 1500 руб./чел.<br>Индивидуально или семейно — 4000 руб.',
+                folder: 'Окошко_в_сказку',
+                maxPhotos: 1
+            },
+            {
+                id: 3,
+                name: '3️⃣ «Елочная игрушка на спиле»',
+                description: 'Самый быстрый и милый формат. Создаем праздничный сувенир на натуральном дереве.<br>⏳ Длительность: 1 час.',
+                price: 'Группа (от 3 чел.) — 800 руб./чел.<br>Индивидуально или семейно — 2000 руб.',
+                folder: 'Елочная_игрушка',
+                maxPhotos: 4
+            },
+            {
+                id: 4,
+                name: '4️⃣ «Лесной домик-ночник» (Интенсив по папье-маше)',
+                description: 'Уникальный 3-дневный курс! Вы создадите настоящий арт-объект, который станет ночником или стилизованной елочкой. Узнаете мой авторский рецепт папье-маше, научитесь создавать каркасы, тонкие элементы и объемные текстуры.<br>⏳ Длительность: 3 дня по 4-5 часов (всего 15 часов).<br><em>Материалы включены (кроме красок). Индивидуальные занятия по этому курсу не провожу.</em>',
+                price: '6000 руб./чел. Группа от 3 человек.',
+                folder: 'Лесной_домик_ночник',
+                maxPhotos: 1
+            }
+        ];
+
+        // Функция для генерации массива фото
+        function generateImageArray(maxPhotos) {
+            const images = [];
+            for (let i = 1; i <= maxPhotos; i++) {
+                const number = i.toString().padStart(3, '0');
+                images.push(`${number}.jpg`);
+				images.push(`${number}.jpeg`);
+            }
+            return images;
+        }
+
+        // Функция создания карусели
+        function createCarousel(folder, maxPhotos, productName) {
+            const images = generateImageArray(maxPhotos);
+            const carouselId = `carousel-${folder.replace(/\s+/g, '-')}-${Date.now()}`;
+            
+            let imagesHTML = '';
+            
+            images.forEach((img, index) => {
+                const isActive = index === 0;
+                imagesHTML += `
+                    <img src="images/${folder}/${img}" alt="${productName}" 
+                         class="carousel-image zoomable ${isActive ? 'active' : ''}"
+                         data-carousel="${carouselId}"
+                         onerror="handleImageError(this, '${carouselId}')"
+                         onload="handleImageLoad('${carouselId}')">
+                `;
+            });
+            
+            const navigationHTML = maxPhotos > 1 ? `
+                <button class="carousel-btn carousel-prev" onclick="changeImage('${carouselId}', -1)">‹</button>
+                <button class="carousel-btn carousel-next" onclick="changeImage('${carouselId}', 1)">›</button>
+                <div class="carousel-counter" id="counter-${carouselId}">1 / ${maxPhotos}</div>
+            ` : '';
+            
+            return `
+                <div class="carousel" id="${carouselId}">
+                    ${imagesHTML}
+                    ${navigationHTML}
+                </div>
+            `;
+        }
+
+        // Обработчик ошибки загрузки изображения
+        function handleImageError(imgElement, carouselId) {
+            imgElement.style.display = 'none';
+            updateCarouselCounter(carouselId);
+        }
+
+        // Обработчик успешной загрузки изображения
+        function handleImageLoad(carouselId) {
+            updateCarouselCounter(carouselId);
+        }
+
+        // Обновление счетчика карусели
+        function updateCarouselCounter(carouselId) {
+            const carousel = document.getElementById(carouselId);
+            if (!carousel) return;
+            
+            const images = carousel.querySelectorAll('.carousel-image');
+            const counter = carousel.querySelector('.carousel-counter');
+            
+            const visibleImages = Array.from(images).filter(img => {
+                return img.style.display !== 'none' && img.complete && img.naturalHeight !== 0;
+            });
+            
+            if (counter && visibleImages.length > 0) {
+                let currentIndex = 0;
+                visibleImages.forEach((img, index) => {
+                    if (img.classList.contains('active')) {
+                        currentIndex = index;
+                    }
+                });
+                counter.textContent = `${currentIndex + 1} / ${visibleImages.length}`;
+                
+                const prevBtn = carousel.querySelector('.carousel-prev');
+                const nextBtn = carousel.querySelector('.carousel-next');
+                
+                if (visibleImages.length > 1) {
+                    if (prevBtn) prevBtn.style.display = 'block';
+                    if (nextBtn) nextBtn.style.display = 'block';
+                } else {
+                    if (prevBtn) prevBtn.style.display = 'none';
+                    if (nextBtn) nextBtn.style.display = 'none';
+                }
+            }
+        }
+
+        // Функция смены изображения в карусели
+        function changeImage(carouselId, direction) {
+            const carousel = document.getElementById(carouselId);
+            if (!carousel) return;
+            
+            const images = carousel.querySelectorAll('.carousel-image');
+            const visibleImages = Array.from(images).filter(img => {
+                return img.style.display !== 'none' && img.complete && img.naturalHeight !== 0;
+            });
+            
+            if (visibleImages.length === 0) return;
+            
+            let currentIndex = -1;
+            visibleImages.forEach((img, index) => {
+                if (img.classList.contains('active')) {
+                    currentIndex = index;
+                    img.classList.remove('active');
+                }
+            });
+            
+            if (currentIndex === -1) {
+                visibleImages[0].classList.add('active');
+                return;
+            }
+            
+            let newIndex = currentIndex + direction;
+            if (newIndex < 0) newIndex = visibleImages.length - 1;
+            if (newIndex >= visibleImages.length) newIndex = 0;
+            
+            visibleImages[newIndex].classList.add('active');
+            updateCarouselCounter(carouselId);
+        }
+
+        // Функция создания карточки мастер-класса
+        function createProductCard(item) {
+            const carouselHTML = createCarousel(item.folder, item.maxPhotos, item.name);
+            
+            return `
+                <div class="product-card">
+                    ${carouselHTML}
+                    <h3>${item.name}</h3>
+                    <p>${item.description}</p>
+                    <p class="price"><strong>${item.price}</strong></p>
+                </div>
+            `;
+        }
+
+        // Загрузка мастер-классов
+        document.addEventListener('DOMContentLoaded', function() {
+            const masterclassesContainer = document.getElementById('masterclasses-container');
+            
+            if (masterclassesContainer) {
+                masterclassesData.forEach(masterclass => {
+                    masterclassesContainer.innerHTML += createProductCard(masterclass);
+                });
+            }
+            
+            // Инициализация модального окна
+            const modal = document.getElementById("imageModal");
+            const modalImg = document.getElementById("modalImage");
+            const captionText = document.getElementById("caption");
+            const closeBtn = document.querySelector(".close");
+            
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('zoomable') && e.target.style.display !== 'none') {
+                    if (modal && modalImg && captionText) {
+                        modal.style.display = "block";
+                        modalImg.src = e.target.src;
+                        captionText.innerHTML = e.target.alt;
+                    }
+                }
+            });
+            
+            if (closeBtn) {
+                closeBtn.addEventListener('click', function() {
+                    if (modal) modal.style.display = "none";
+                });
+            }
+            
+            if (modal) {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        modal.style.display = "none";
+                    }
+                });
+            }
+            
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape" && modal) {
+                    modal.style.display = "none";
+                }
+            });
+            
+            setTimeout(() => {
+                document.querySelectorAll('.carousel').forEach(carousel => {
+                    updateCarouselCounter(carousel.id);
+                });
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
